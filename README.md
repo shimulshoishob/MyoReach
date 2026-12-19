@@ -19,12 +19,25 @@
 ![Models](https://img.shields.io/badge/ML%20models-25-blueviolet)
 ![Version](https://img.shields.io/badge/version-2.0.0-informational)
 
+[🎬 Video](#-project-video) ·
 [🚀 Quick start](#-quick-start) ·
 [🔄 How it works](#-how-it-works) ·
 [📚 Documentation](#-documentation) ·
 [📁 Project map](#-project-map) ·
 [🔒 Safety](#-hardware-safety-checklist) ·
 [👥 Team](#-team)
+
+</div>
+
+---
+
+## 🎬 Project video
+
+<div align="center">
+
+<a href="https://drive.google.com/file/d/1ws2WT1NBynuTZVh9Kmpgi7hYI9bg7JDg/view?usp=sharing"><img src="docs/assets/video-card.svg" alt="Watch the MyoReach project purpose video" width="80%"></a>
+
+**[▶️ Watch the video](https://drive.google.com/file/d/1ws2WT1NBynuTZVh9Kmpgi7hYI9bg7JDg/view?usp=sharing)**
 
 </div>
 
