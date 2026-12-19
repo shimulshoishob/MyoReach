@@ -1,0 +1,4 @@
+14:09:24 | INFO    | Run 20261129_140924: task=classification, target='gesture', 31449 train / 8981 test windows, 1 models, max 1 in parallel
+14:09:24 | INFO    | [Random Forest] started (pid 63947, 8 threads)
+14:09:53 | INFO    | [Random Forest] completed in 28.6s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/RandomForest_20261129_140924.joblib
+14:09:53 | INFO    | Run finished in 28.9s: 1/1 models completed

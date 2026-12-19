@@ -1,0 +1,20 @@
+02:34:54 | INFO    | Run 20261129_023453: task=classification, target='gesture', 46874 train / 13370 test windows, 9 models, max 4 in parallel
+02:34:54 | INFO    | [Random Forest] started (pid 57961, 2 threads)
+02:34:54 | INFO    | [Extra Trees] started (pid 57962, 2 threads)
+02:34:54 | INFO    | [SVM (RBF)] started (pid 57963, 2 threads)
+02:34:54 | INFO    | [SVM (linear)] started (pid 57964, 2 threads)
+02:35:49 | INFO    | [Extra Trees] completed in 54.7s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/ExtraTrees_20261129_023453.joblib
+02:35:49 | INFO    | [k-NN] started (pid 57970, 2 threads)
+02:36:08 | INFO    | [SVM (linear)] completed in 74.1s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/SVMlinear_20261129_023453.joblib
+02:36:08 | INFO    | [Logistic Regression] started (pid 57974, 2 threads)
+02:36:12 | INFO    | [k-NN] completed in 22.6s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/kNN_20261129_023453.joblib
+02:36:12 | INFO    | [LDA] started (pid 57978, 2 threads)
+02:36:20 | INFO    | [LDA] completed in 7.6s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/LDA_20261129_023453.joblib
+02:36:20 | INFO    | [Gradient Boosting] started (pid 57982, 2 threads)
+02:36:27 | INFO    | [Logistic Regression] completed in 18.5s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/LogisticRegression_20261129_023453.joblib
+02:36:27 | INFO    | [MLP] started (pid 57985, 2 threads)
+02:36:51 | INFO    | [MLP] completed in 23.2s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/MLP_20261129_023453.joblib
+02:37:01 | INFO    | [Random Forest] completed in 127.1s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/RandomForest_20261129_023453.joblib
+02:37:03 | INFO    | [SVM (RBF)] completed in 129.3s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/SVMRBF_20261129_023453.joblib
+02:39:00 | INFO    | [Gradient Boosting] completed in 160.2s -> /Users/shimulkumarshoishob/Documents/CAPSTONE/EMG_Controlled_RoboticARM/Model_Training/outputs/trained_models/GradientBoosting_20261129_023453.joblib
+02:39:00 | INFO    | Run finished in 246.8s: 9/9 models completed

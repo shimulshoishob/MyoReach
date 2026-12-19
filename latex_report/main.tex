@@ -1,0 +1,984 @@
+% Robotic Arm Control Using EMG-Based Hand Gesture Recognition
+% Build: latexmk -pdf -outdir=build main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{accent}{RGB}{31,87,165}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{position=top}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\lstset{basicstyle=\ttfamily\small,frame=single,breaklines=true,columns=fullflexible}
+\emergencystretch=2em
+
+% ---------------------------------------------------------------------------
+% Source references: links are pinned to one commit so line numbers stay valid.
+% ---------------------------------------------------------------------------
+\newcommand{\repohome}{https://github.com/shimulshoishob/EMG_Controlled_RoboticARM}
+\newcommand{\commit}{6cc1afcb7c87f42932f87f84a337c4828cb73839}
+\newcommand{\repo}{\repohome/blob/\commit}
+% \src{path}{display name}{first line}{last line}
+\newcommand{\src}[4]{\href{\repo/#1\#L#3-L#4}{\nolinkurl{#2}:\allowbreak #3--#4}}
+% \srcfile{path}{display name}
+\newcommand{\srcfile}[2]{\href{\repo/#1}{\nolinkurl{#2}}}
+
+\hypersetup{pdftitle={Robotic Arm Control Using EMG-Based Hand Gesture Recognition},
+  pdfauthor={Shimul Kumar, Shormin Fiza, Farzana Yeasmin Keya, Ibna Jiam}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\large East West University\par}
+{\large Department of Computer Science and Engineering\par}
+\vspace{2.2cm}
+{\LARGE\bfseries Robotic Arm Control Using\\[4pt] EMG-Based Hand Gesture Recognition\par}
+\vspace{0.8cm}
+{\large Capstone B Project Report\par}
+{\large Fall 2026\par}
+\vspace{2cm}
+{\bfseries Submitted by\par}
+\vspace{0.4cm}
+\begin{tabular}{ll}
+Shimul Kumar & 2023-3-60-157 \\
+Shormin Fiza & 2023-3-60-243 \\
+Farzana Yeasmin Keya & 2023-3-60-245 \\
+Ibna Jiam & 2023-3-60-166 \\
+\end{tabular}
+\par\vspace{1.4cm}
+{\bfseries Supervisor\par}
+\vspace{0.3cm}
+Dr.\ Raihan Ul Islam\\
+Associate Professor, Department of CSE\\
+East West University
+\vfill
+\small Source code: \url{\repohome}\par
+\vspace{0.5cm}
+November 2026
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\begin{abstract}
+\noindent
+This report presents a system that controls a Hiwonder xArm~1S robotic arm using surface
+electromyography (sEMG) signals acquired from the forearm. A battery-powered armband samples
+eight EMG channels at 500\,Hz and streams them to a laptop. Each 200\,ms window is filtered,
+represented by 204 time-domain, frequency-domain and cross-channel features, and classified into
+one of ten hand gestures. A confidence gate, a majority-vote filter and a layered safety driver
+convert the predictions into bounded and smoothed joint motion. Nine classical machine-learning
+models were compared on 60{,}244 windows drawn from six recording sessions. A support vector
+machine with a radial basis function kernel achieved the highest test accuracy, 84.39\%, with a
+macro-averaged F1 score of 0.838. The test data consist of later repetitions from the same
+sessions used for training; performance on unseen users, unseen sessions and physical arm tasks
+remains to be evaluated.
+
+\medskip
+\noindent\textbf{Keywords:} surface electromyography, gesture recognition, machine learning,
+human--machine interface, robotic arm control, real-time systems.
+\end{abstract}
+
+\clearpage
+{\small\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+An electromyography (EMG) signal is the electrical activity produced by muscle fibres during
+contraction. Surface electrodes measure this activity through the skin without invasive
+procedures. Because forearm muscle activity changes with hand movement, sEMG can serve as a
+command interface that requires no handheld controller.
+
+\subsection{Problem Statement}
+
+Practical EMG control of a robotic arm must address three difficulties. First, the signal is weak
+and noisy, so an isolated misclassification must not produce motion. Second, the signal depends on
+the wearer, the position of the armband and the recording session. Third, the arm must respond
+promptly while remaining within safe mechanical limits.
+
+\subsection{Objectives}
+
+The objectives of the project are:
+\begin{enumerate}
+  \item to record eight-channel sEMG data for ten hand gestures using a repeatable protocol;
+  \item to compare machine-learning classifiers using identical data and data partitions;
+  \item to perform classification in real time and map gestures to robotic arm actions; and
+  \item to protect the arm through independent software safety layers.
+\end{enumerate}
+
+The ten gestures are \emph{left}, \emph{right}, \emph{up}, \emph{down}, \emph{closed fist},
+\emph{double closed fist}, \emph{victory sign}, \emph{thumbs up}, \emph{pinch} and \emph{rest}.
+
+\subsection{Source References}
+
+Implementation details are linked to the project repository at commit \texttt{6cc1afc} of branch
+\texttt{main}. Each reference has the form \emph{file:first line--last line} and opens the
+corresponding lines.
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+
+Hudgins et al.~\cite{hudgins} established the use of time-domain features for multifunction
+myoelectric control. Atzori et al.~\cite{atzori} introduced the NinaPro database, a public
+benchmark for sEMG hand-movement recognition. Geng et al.~\cite{geng} classified instantaneous
+high-density sEMG images with a convolutional neural network. C\^ot\'e-Allard et
+al.~\cite{cote} applied transfer learning to exploit data from multiple users. Hassan et
+al.~\cite{hassan} used a wearable armband to teleoperate a robotic arm. The Random Forest
+algorithm used in this work follows Breiman~\cite{breiman}. Table~\ref{tab:related} summarises
+these studies.
+
+\begin{table}[H]
+\centering\small
+\caption{Summary of related work.}\label{tab:related}
+\begin{tabularx}{\textwidth}{@{}P{2.7cm}LL@{}}
+\toprule
+Study & Method & Reported outcome \\
+\midrule
+Hudgins et al.\ (1993) \cite{hudgins} & Time-segment features with a neural network & Established time-domain features for prosthesis control \\
+Atzori et al.\ (2014) \cite{atzori} & Public multi-channel sEMG database & Shared benchmark and recording protocol \\
+Geng et al.\ (2016) \cite{geng} & High-density sEMG images with a deep CNN & 89.3\% per frame and 99.0\% with 40-frame voting (8 gestures, CapgMyo DB-a) \\
+C\^ot\'e-Allard et al.\ (2019) \cite{cote} & Myo armband, CNN with transfer learning & 98.31\% offline (7 gestures, 17 participants) \\
+Hassan et al.\ (2020) \cite{hassan} & Myo armband with SVM, LDA and k-NN & SVM 95.26\% (7 movements, 6 subjects) \\
+Breiman (2001) \cite{breiman} & Ensemble of randomised decision trees & Theoretical basis of Random Forests \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The reported accuracies are based on different gesture sets, hardware and evaluation
+protocols and are therefore not directly comparable with the results of this project.
+
+% ---------------------------------------------------------------------------
+\section{System Architecture}
+
+The system comprises an EMG armband, a laptop and the robotic arm. The armband performs signal
+acquisition, the laptop performs all signal processing and classification, and the arm controller
+drives the servomotors. Model training is a separate offline process whose only interface to the
+live system is an exported model file (Figure~\ref{fig:arch}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm,
+  box/.style={draw=black!55,rounded corners=2pt,align=center,minimum width=38mm,minimum height=11mm,font=\small},
+  arr/.style={-{Stealth[length=2mm]},draw=black!70}]
+  \node[box] (cls) {\textbf{Classification}\\200\,ms window, 204 features};
+  \node[box,below=of cls] (dec) {\textbf{Decision}\\Confidence gate, vote filter};
+  \node[box,below=of dec] (mot) {\textbf{Motion planning}\\Mapping, S-curve profile};
+  \node[box,below=of mot] (saf) {\textbf{Safety driver}\\Joint limits, speed cap};
+  \node[box,left=24mm of cls,minimum width=32mm] (band) {\textbf{EMG armband}\\8 channels, 500\,Hz};
+  \node[box,right=24mm of cls,minimum width=32mm] (train) {\textbf{Offline training}\\Recorded sessions};
+  \node[box,right=24mm of saf,minimum width=32mm] (arm) {\textbf{xArm 1S}\\Controller and servos};
+  \begin{scope}[on background layer]
+    \node[draw=accent,thick,fill=accent!6,rounded corners=3pt,fit=(cls)(saf),inner xsep=3mm,inner ysep=6mm,
+          label={[font=\small\bfseries]above:Laptop application}] {};
+  \end{scope}
+  \draw[arr] (band) -- node[below=5mm,pos=0.38,font=\scriptsize]{Wi-Fi or USB} (cls);
+  \draw[arr,dashed] (train) -- node[below=5mm,pos=0.38,font=\scriptsize]{Model file} (cls);
+  \draw[arr] (cls) -- (dec);
+  \draw[arr] (dec) -- (mot);
+  \draw[arr] (mot) -- (saf);
+  \draw[arr] (saf) -- node[below=5mm,pos=0.58,font=\scriptsize]{USB} (arm);
+\end{tikzpicture}
+\caption{System architecture.}\label{fig:arch}
+\end{figure}
+
+\subsection{Software Layers}
+
+\begin{table}[H]
+\centering\small
+\caption{Software layers and their principal source files.}\label{tab:layers}
+\begin{tabularx}{\textwidth}{@{}P{2.5cm}LP{6.1cm}@{}}
+\toprule
+Layer & Responsibility & Source \\
+\midrule
+Sensing & Sampling, packet assembly and transmission (C++) & \src{firmware/EMG_IMU_WIFI_SETUP_V2/EMG_IMU_WIFI_SETUP_V2.ino}{EMG_IMU_WIFI_SETUP_V2.ino}{1068}{1143} \\
+Transport & Discovery, authentication, reception and recovery & \src{src/emg_arm/armband/link.py}{armband/link.py}{192}{262} \\
+Inference & Model loading and window classification & \src{src/emg_arm/ml/inference.py}{ml/inference.py}{116}{191} \\
+Decision & Confidence gate, vote filter and mapping & \src{src/emg_arm/arm/teleop.py}{arm/teleop.py}{28}{89} \\
+Motion & Velocity profile and command streaming & \src{src/emg_arm/arm/motion.py}{arm/motion.py}{119}{169} \\
+Safety & Joint limits and speed cap & \src{src/emg_arm/arm/driver.py}{arm/driver.py}{122}{216} \\
+Interface & PyQt5 pages, keyboard control and stop function & \src{src/emg_arm/ui/main_window.py}{ui/main_window.py}{478}{520} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Concurrency and Timing}
+
+\begin{table}[H]
+\centering\small
+\caption{Concurrent tasks and execution periods.}\label{tab:timing}
+\begin{tabularx}{\textwidth}{@{}P{2.7cm}P{2cm}LP{5.2cm}@{}}
+\toprule
+Task & Period & Function & Source \\
+\midrule
+Core 1 task & 2\,ms & EMG sampling and packet queuing & \src{firmware/EMG_IMU_WIFI_SETUP_V2/EMG_IMU_WIFI_SETUP_V2.ino}{firmware.ino}{120}{128} \\
+Core 0 tasks & Continuous & IMU, Wi-Fi and USB communication & \src{firmware/EMG_IMU_WIFI_SETUP_V2/EMG_IMU_WIFI_SETUP_V2.ino}{firmware.ino}{1243}{1273} \\
+Inference worker & Per window & Filtering, features and prediction & \src{src/emg_arm/ml/inference.py}{ml/inference.py}{147}{191} \\
+Control timer & 25\,ms & Conversion of intent to velocity & \src{src/emg_arm/ui/main_window.py}{ui/main_window.py}{930}{975} \\
+Motion streamer & 40\,ms & Command transmission to the arm & \src{config/arm_config.json}{arm_config.json}{22}{28} \\
+Battery timer & 10\,s & Supply voltage monitoring & \src{src/emg_arm/ui/main_window.py}{ui/main_window.py}{150}{161} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The inference worker retains only the most recent window. When inference is slower than
+the window arrival rate, older windows are discarded rather than queued.
+
+% ---------------------------------------------------------------------------
+\section{Hardware Design}
+
+\subsection{EMG Armband}
+
+The armband consists of eight dry-electrode sensors arranged around the forearm and connected to a
+control unit worn at the wrist. Table~\ref{tab:armband} lists its components.
+
+\begin{table}[H]
+\centering\small
+\caption{Armband components with nominal specifications.}\label{tab:armband}
+\begin{tabularx}{\textwidth}{@{}P{4.4cm}P{3.4cm}L@{}}
+\toprule
+Component & Function & Specification \\
+\midrule
+ESP32-S3-WROOM-1 & Microcontroller with Wi-Fi & 12-bit ADC, 500\,Hz sampling \\
+Gravity Analog EMG Sensor by OYMotion (DFRobot SEN0240), $\times 8$ & sEMG front end & Gain 1000 within $\pm 1.5$\,mV; output 0--3.0\,V centred on 1.5\,V; band 20--500\,Hz; supply 3.3--5.5\,V \\
+BNO08x-series IMU (BNO080) & Orientation over SPI & Recorded; not used for classification \\
+Charging and boost module & Power management & USB-C input, 5\,V output, up to 2\,A \\
+Lithium-polymer battery & Portable supply & 1000\,mAh \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The EMG inputs use ADC pins 1, 2, 4, 5, 6, 7, 9 and 10
+(\src{firmware/EMG_IMU_WIFI_SETUP_V2/EMG_IMU_WIFI_SETUP_V2.ino}{firmware.ino}{108}{113}).
+Sensor outputs must remain within the 0--3.3\,V input range of the ADC.
+
+The sampling frequency of 500\,Hz limits the representable bandwidth to the Nyquist frequency of
+250\,Hz, which is lower than the nominal upper band limit of the sensor. Components above 250\,Hz
+may therefore alias unless they are attenuated before digitisation. The digital band-pass filter
+described in Section~\ref{sec:signal} cannot remove aliased components.
+
+\subsection{Robotic Arm}
+
+Servo positions are expressed in device units from 0 to 1000, where one unit corresponds to
+approximately $0.24^\circ$. The software commands only servos for which limits are configured
+(\src{config/arm_config.json}{arm_config.json}{6}{16}). The arm is connected through USB HID using
+the \texttt{xarm} library (\src{src/emg_arm/arm/driver.py}{arm/driver.py}{68}{119}). A simulated
+back end permits testing without hardware
+(\src{src/emg_arm/arm/driver.py}{arm/driver.py}{42}{65}).
+
+\begin{table}[H]
+\centering\small
+\caption{Joint configuration of the xArm 1S.}\label{tab:servo}
+\begin{tabularx}{\textwidth}{@{}cP{2.6cm}P{2.8cm}P{2.6cm}L@{}}
+\toprule
+Servo & Joint & Software range & Home position & Default control \\
+\midrule
+1 & Gripper & 100--520 & Open 100; close 510 & Gripper actions \\
+2 & Wrist rotation & 450--550 & 500 & Home pose only \\
+3 & Wrist pitch & Not configured & --- & Not driven \\
+4 & Elbow & 450--920 & 820 & Up and down (selected joint) \\
+5 & Shoulder & 300--750 & 700 & Up and down (selected joint) \\
+6 & Base & 150--850 & 500 & Left and right \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Firmware and Communication}
+
+\subsection{Signal Acquisition}
+
+The firmware (version \texttt{emg-imu-2.0.0}) acquires one frame every 2000\,$\mu$s and groups five
+frames into each packet, giving 100 packets per second. The acquisition task executes on core~1
+with the highest priority among the application tasks
+(\src{firmware/EMG_IMU_WIFI_SETUP_V2/EMG_IMU_WIFI_SETUP_V2.ino}{firmware.ino}{1068}{1143}). For
+each frame it performs the following operations:
+\begin{enumerate}
+  \item copies the latest orientation estimate within a critical section;
+  \item reads each EMG channel twice and discards the first conversion to reduce multiplexer
+        artefacts (\src{firmware/EMG_IMU_WIFI_SETUP_V2/EMG_IMU_WIFI_SETUP_V2.ino}{firmware.ino}{255}{259});
+  \item assigns a frame identifier and timestamp, and flags frames delayed by more than
+        250\,$\mu$s;
+  \item queues a packet for transmission after five frames; and
+  \item waits for the next sampling deadline, recording an overrun if it has passed.
+\end{enumerate}
+
+\subsection{Packet Format}
+
+Each packet consists of a 28-byte header followed by five 56-byte frames, for a total of 308 bytes
+in little-endian order. The receiver decodes it as defined in
+\src{src/emg_arm/armband/protocol.py}{armband/protocol.py}{79}{110}.
+
+\begin{table}[H]
+\centering\small
+\caption{Fields of the BWIM version 2 packet.}\label{tab:packet}
+\begin{tabularx}{\textwidth}{@{}P{2cm}L@{}}
+\toprule
+Part & Fields \\
+\midrule
+Header & Identifier \texttt{BWIM}, version, frame count, frame size, sequence number, queue drops, late samples, send failures, Wi-Fi reconnections and flags \\
+Frame & Frame identifier, timestamp, IMU identifier and timestamp, eight raw EMG values (0--4095), roll, pitch, yaw, IMU update flag and timing flag \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Network Communication and Security}
+
+\begin{table}[H]
+\centering\small
+\caption{Communication channels.}\label{tab:net}
+\begin{tabularx}{\textwidth}{@{}P{4.5cm}L@{}}
+\toprule
+Channel & Purpose \\
+\midrule
+UDP port 5000 (up to 5009) & Data from the armband to the laptop \\
+UDP port 5001 & Device discovery and control messages \\
+USB serial, 921{,}600 baud & Wi-Fi provisioning and wired streaming with COBS framing and CRC-16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Control commands are authenticated using HMAC-SHA256 over a single-use challenge, so the access key
+is not transmitted (\src{src/emg_arm/armband/protocol.py}{armband/protocol.py}{286}{296};
+\src{firmware/EMG_IMU_WIFI_SETUP_V2/EMG_IMU_WIFI_SETUP_V2.ino}{firmware.ino}{595}{622}). This
+mechanism authenticates control messages; encryption of the data stream is not provided by the
+described protocol.
+
+The laptop sends a keep-alive message every 3\,s and declares the link stalled after 1.5\,s without
+data (\src{src/emg_arm/armband/link.py}{armband/link.py}{32}{45}). The firmware terminates
+streaming after 15\,s without an authorised command. Device discovery uses directed broadcast and
+falls back to a subnet scan (\src{src/emg_arm/armband/control.py}{armband/control.py}{212}{240}).
+
+% ---------------------------------------------------------------------------
+\section{Dataset}
+
+The dataset comprises six recording sessions of the right hand, identified as S06--S11, and yields
+60{,}244 labelled windows in ten classes. The recordings are maintained outside the source
+repository.
+
+\subsection{Recording Protocol}
+
+\begin{table}[H]
+\centering\small
+\caption{Recording protocol, as specified in the session metadata (S06).}\label{tab:protocol}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Repetitions per gesture & 9 per hand \\
+Trial phases & Preparation 4\,s, execution 3\,s, rest 3\,s \\
+Gesture order & Fixed \\
+Electrodes & Dry; skin prepared with alcohol \\
+Transmission & Wi-Fi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Recording quality by session.}\label{tab:quality}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Session & Samples & Duration (s) & Valid (\%) & Packet loss (\%) & Gesture classes \\
+\midrule
+S06 & 450{,}670 & 901.3 & 99.998 & 0.0020 & 10 \\
+S07 & 450{,}745 & 901.5 & 99.998 & 0.0015 & 10 \\
+S08 & 450{,}835 & 901.7 & 99.998 & 0.0021 & 10 (channel 6 flagged) \\
+S09 & 450{,}820 & 901.6 & 100.000 & 0.0105 & 10 \\
+S10 & 450{,}800 & 901.6 & 99.993 & 0.0054 & 10 \\
+S11 & 45{,}080 & 90.2 & 100.000 & 0.0000 & 2 (up, rest) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Session S11 is incomplete and contains only two of the ten classes. The software treats
+each session identifier as a distinct subject
+(\src{Model_Training/session_io.py}{session_io.py}{107}{108}).
+
+\subsection{Data Selection}
+
+The session loader (\src{Model_Training/session_io.py}{session_io.py}{133}{241}) applies the
+following rules:
+\begin{itemize}
+  \item only EMG channels are used as model inputs;
+  \item invalid and lost samples are excluded, and no window spans a gap;
+  \item only the execution and rest phases receive labels;
+  \item rest periods are subsampled towards twice the mean per-gesture duration
+        (\src{Model_Training/session_io.py}{session_io.py}{206}{219}); and
+  \item sessions with inactive channels or insufficient classes are rejected.
+\end{itemize}
+Trimming at the start and end of each phase was disabled in the reported experiment.
+
+\subsection{Windowing}
+
+Signals are divided into windows of 200\,ms ($N=100$ samples). The configured stride of 25\,ms
+corresponds to 12.5 samples and is rounded to $S=12$ samples, giving an effective stride of 24\,ms
+(\src{Model_Training/config.py}{config.py}{200}{202}). The number of windows obtained from a
+labelled segment of $L \ge N$ samples is
+\begin{equation}
+  W = \left\lfloor \frac{L-N}{S} \right\rfloor + 1 .
+\end{equation}
+A trial of 3\,s ($L=1500$) therefore produces 117 windows
+(\src{Model_Training/preprocessing.py}{preprocessing.py}{102}{124}).
+
+\subsection{Data Partitioning}
+
+Complete trials are partitioned before windowing, which prevents overlapping windows from appearing
+in more than one set. Within each session and gesture, the earliest repetitions are assigned to
+training, the following repetitions to validation and the latest repetitions to testing
+(\src{Model_Training/splits.py}{splits.py}{136}{153}). The test and validation fractions of 0.20
+and 0.15 are rounded to whole trials (\src{Model_Training/splits.py}{splits.py}{70}{78}). An
+automated check verifies that no samples are shared between sets
+(\src{Model_Training/splits.py}{splits.py}{217}{233}).
+
+\begin{table}[H]
+\centering\small
+\caption{Dataset partition.}\label{tab:split}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Set & Trials & Windows & Share (\%) \\
+\midrule
+Training & 337 & 39{,}476 & 65.53 \\
+Validation & 63 & 7{,}398 & 12.28 \\
+Test & 114 & 13{,}370 & 22.19 \\
+\midrule
+Total & 514 & 60{,}244 & 100.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The rest class is the largest, with 11{,}612 windows (19.3\% of the dataset).
+
+% ---------------------------------------------------------------------------
+\section{Signal Processing and Feature Extraction}\label{sec:signal}
+
+\subsection{Preprocessing}
+
+Each window is processed independently. The same operations are stored in the exported model and
+applied during inference
+(\src{Model_Training/preprocessing.py}{preprocessing.py}{29}{80}).
+
+\begin{table}[H]
+\centering\small
+\caption{Preprocessing configuration.}\label{tab:preproc}
+\begin{tabularx}{\textwidth}{@{}P{3cm}L@{}}
+\toprule
+Operation & Configuration \\
+\midrule
+Offset removal & Subtraction of the window mean of each channel \\
+Band-pass filter & Fourth-order Butterworth design, 20--220\,Hz, forward--backward (zero-phase) application \\
+Notch filter & Disabled in the reported experiment; 50 or 60\,Hz available \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Feature Set}
+
+A total of 204 features is computed from each window
+(\src{Model_Training/features.py}{features.py}{15}{46};
+\src{Model_Training/features.py}{features.py}{52}{96}).
+
+\begin{table}[H]
+\centering\small
+\caption{Composition of the feature vector for eight channels.}\label{tab:features}
+\begin{tabularx}{\textwidth}{@{}P{3.1cm}rL@{}}
+\toprule
+Group & Count & Features \\
+\midrule
+Time domain (13 per channel) & 104 & Mean absolute value, root mean square, variance, integrated EMG, waveform length, maximum absolute value, zero crossings, slope sign changes, Willison amplitude, skewness, kurtosis, Hjorth mobility and Hjorth complexity \\
+Frequency domain (8 per channel) & 64 & Mean, median and peak frequency, spectral entropy, logarithmic power and relative band power at 20--60, 60--120 and 120--220\,Hz \\
+Cross-channel & 36 & Relative RMS of each channel (8) and correlation of each channel pair (28) \\
+\midrule
+Total & 204 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For a zero-mean window $x_1,\dots,x_N$, the principal time-domain features are
+\begin{align}
+  \mathrm{MAV} &= \frac{1}{N}\sum_{i=1}^{N} \lvert x_i\rvert, &
+  \mathrm{RMS} &= \sqrt{\frac{1}{N}\sum_{i=1}^{N} x_i^{2}}, &
+  \mathrm{WL} &= \sum_{i=1}^{N-1} \lvert x_{i+1}-x_i\rvert .
+\end{align}
+The number of zero crossings is
+\begin{equation}
+  \mathrm{ZC} = \sum_{i=1}^{N-1}
+  \mathbf{1}\bigl[x_i x_{i+1} < 0 \;\wedge\; \lvert x_{i+1}-x_i\rvert \ge 0.05\,\sigma\bigr],
+\end{equation}
+where $\sigma$ is the standard deviation of the window and $\mathbf{1}[\cdot]$ is the indicator
+function. Slope sign changes use the same relative threshold, and the Willison amplitude uses
+$0.25\,\sigma$. Scaling the thresholds by $\sigma$ makes these counts insensitive to signal gain.
+
+\subsection{Feature Standardisation}
+
+Each feature $f_j$ is standardised as
+\begin{equation}
+  z_j = \frac{f_j - \mu_j}{s_j},
+\end{equation}
+where the mean $\mu_j$ and standard deviation $s_j$ are estimated from training windows only and
+subsequently applied to validation, test and live data
+(\src{Model_Training/pipeline.py}{pipeline.py}{66}{99}).
+
+% ---------------------------------------------------------------------------
+\section{Classification Models}
+
+Nine classical classifiers were evaluated with the same windows, features, partition and random
+seed (42).
+
+\begin{table}[H]
+\centering\small
+\caption{Model configurations.}\label{tab:models}
+\begin{tabularx}{\textwidth}{@{}P{3.1cm}LP{4.4cm}@{}}
+\toprule
+Model & Configuration & Source \\
+\midrule
+Random Forest & 200 trees, unlimited depth, minimum leaf size 1 & \src{Model_Training/models/ml_models.py}{ml_models.py}{116}{122} \\
+Extra Trees & 200 trees, unlimited depth, minimum leaf size 1 & \src{Model_Training/models/ml_models.py}{ml_models.py}{125}{131} \\
+Gradient Boosting & 100 stages, learning rate 0.1, depth 3, subsample 0.8 & \src{Model_Training/models/ml_models.py}{ml_models.py}{205}{211} \\
+SVM (RBF) & $C=10$, $\gamma$ = \texttt{scale} & \src{Model_Training/models/ml_models.py}{ml_models.py}{163}{167} \\
+SVM (linear) & $C=1$; linear solver above 10{,}000 windows & \src{Model_Training/models/ml_models.py}{ml_models.py}{170}{181} \\
+Logistic Regression & $C=1$ & \src{Model_Training/models/ml_models.py}{ml_models.py}{191}{195} \\
+Linear Discriminant Analysis & Least-squares solver, automatic shrinkage & \src{Model_Training/models/ml_models.py}{ml_models.py}{198}{202} \\
+$k$-Nearest Neighbours & $k=7$, distance weighting & \src{Model_Training/models/ml_models.py}{ml_models.py}{184}{188} \\
+Multilayer perceptron & Hidden layers of 128 and 64 units, early stopping & \src{Model_Training/models/ml_models.py}{ml_models.py}{214}{219} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Balanced class weighting is applied where supported; Gradient Boosting receives balanced sample
+weights. The nine models are fitted using training windows only
+(\src{Model_Training/models/ml_models.py}{ml_models.py}{39}{67}).
+
+\subsection{Training and Evaluation Procedure}
+
+\begin{enumerate}
+  \item The sessions are loaded, partitioned by trial, windowed and preprocessed
+        (\src{Model_Training/app/emg.py}{app/emg.py}{116}{181}).
+  \item Each model is trained in a separate process
+        (\src{Model_Training/app/emg.py}{app/emg.py}{237}{275}).
+  \item Test predictions are evaluated overall and per session identifier
+        (\src{Model_Training/evaluation.py}{evaluation.py}{25}{67}).
+  \item The live decision sequence is simulated by averaging class probabilities over the last five
+        windows (\src{Model_Training/app/emg.py}{app/emg.py}{184}{197}).
+  \item Single-thread inference time is measured
+        (\src{Model_Training/benchmark.py}{benchmark.py}{48}{102}), and the filter, feature
+        definition, scaling parameters and classifier are exported together.
+\end{enumerate}
+
+Performance is reported as accuracy, balanced accuracy (mean class recall) and the macro-averaged
+F1 score,
+\begin{equation}
+  F1_{\mathrm{macro}} = \frac{1}{K}\sum_{k=1}^{K} \frac{2P_kR_k}{P_k+R_k},
+\end{equation}
+where $P_k$ and $R_k$ are the precision and recall of class $k$ among $K$ classes.
+
+The software registry also defines further models, 25 in total, comprising 12 classical, 6 deep and
+7 hybrid architectures (\src{Model_Training/models/registry.py}{registry.py}{50}{92}). Only the
+nine models of Table~\ref{tab:models} are included in the reported comparison.
+
+% ---------------------------------------------------------------------------
+\section{Experimental Results}
+
+The results correspond to training run \texttt{20261129\_023453} and a test set of 13{,}370
+windows. Result files of this run are stored locally and are not included in the version-controlled
+repository.
+
+\subsection{Model Comparison}
+
+Figure~\ref{fig:acc} compares test accuracy, and Table~\ref{tab:perf} lists further performance and
+computational measures. The SVM with an RBF kernel achieved the highest accuracy and macro F1 score.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.82\textwidth, height=10.5cm, bar width=5pt, xmin=0, xmax=100,
+  xlabel={Percentage}, symbolic y coords={knn,lr,lda,svml,gb,rf,et,mlp,svmr},
+  yticklabels={$k$-NN,Logistic Reg.,LDA,SVM (linear),Gradient Boosting,Random Forest,Extra Trees,MLP,SVM (RBF)},
+  ytick=data, y tick label style={font=\small}, x tick label style={font=\small},
+  nodes near coords, nodes near coords style={font=\tiny,/pgf/number format/.cd,fixed,fixed zerofill,precision=2},
+  enlarge y limits=0.07, legend style={at={(0.5,-0.11)},anchor=north,legend columns=2,font=\small,draw=none},
+  reverse legend, axis x line*=bottom, axis y line*=left]
+\addplot[fill=accent!35,draw=none] coordinates {(75.72,knn) (80.92,lr) (80.59,lda) (82.14,svml) (81.76,gb) (81.92,rf) (82.16,et) (83.71,mlp) (83.94,svmr)};
+\addplot[fill=accent,draw=none] coordinates {(76.82,knn) (80.60,lr) (81.95,lda) (82.80,svml) (82.85,gb) (83.50,rf) (83.66,et) (84.11,mlp) (84.39,svmr)};
+\legend{Balanced accuracy,Accuracy}
+\end{axis}
+\end{tikzpicture}
+\caption{Test accuracy and balanced accuracy of the evaluated models.}\label{fig:acc}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Performance and computational cost. Latency is the mean single-thread time per window on
+the training computer.}\label{tab:perf}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Macro F1 & \shortstack[r]{Smoothed\\accuracy (\%)} & \shortstack[r]{Latency\\(ms)} & \shortstack[r]{Fit time\\(s)} & \shortstack[r]{Model size\\(MB)} \\
+\midrule
+SVM (RBF) & \textbf{0.838} & 84.80 & 4.63 & 43.0 & 11.26 \\
+MLP & 0.834 & \textbf{85.26} & 1.87 & 16.8 & 0.40 \\
+Extra Trees & 0.824 & 84.07 & 23.09 & 22.0 & 88.42 \\
+Random Forest & 0.822 & 84.26 & 15.53 & 111.2 & 36.91 \\
+SVM (linear) & 0.818 & 83.61 & 1.56 & 68.8 & 0.02 \\
+Gradient Boosting & 0.817 & 83.56 & 1.35 & 152.6 & 0.51 \\
+LDA & 0.807 & 81.92 & 1.72 & 0.4 & 0.33 \\
+Logistic Regression & 0.803 & 81.76 & 1.64 & 12.2 & 0.02 \\
+$k$-NN & 0.755 & 78.85 & 14.67 & $<0.1$ & 27.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent With five-window probability smoothing, the multilayer perceptron attained the highest
+accuracy (85.26\%). The corresponding decision delay in the offline simulation is 300\,ms.
+
+\subsection{Per-Gesture Performance}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.82\textwidth, height=10.5cm, bar width=5pt, xmin=0, xmax=1.08,
+  xlabel={F1 score}, symbolic y coords={Double fist,Closed fist,Right,Thumbs up,Up,Rest,Left,Victory,Down,Pinch},
+  ytick=data, y tick label style={font=\small}, x tick label style={font=\small},
+  nodes near coords, nodes near coords style={font=\tiny,/pgf/number format/.cd,fixed,fixed zerofill,precision=2},
+  enlarge y limits=0.06, legend style={at={(0.5,-0.11)},anchor=north,legend columns=2,font=\small,draw=none},
+  reverse legend, axis x line*=bottom, axis y line*=left]
+\addplot[fill=black!30,draw=none] coordinates {(0.69,Double fist) (0.73,Closed fist) (0.71,Right) (0.85,Thumbs up) (0.76,Up) (0.93,Rest) (0.88,Left) (0.87,Victory) (0.88,Down) (0.92,Pinch)};
+\addplot[fill=accent,draw=none] coordinates {(0.67,Double fist) (0.70,Closed fist) (0.80,Right) (0.82,Thumbs up) (0.83,Up) (0.89,Rest) (0.90,Left) (0.91,Victory) (0.92,Down) (0.94,Pinch)};
+\legend{Random Forest,SVM (RBF)}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-gesture F1 scores of the SVM (RBF) and Random Forest classifiers.}\label{fig:f1}
+\end{figure}
+
+The double closed fist gesture obtained the lowest F1 score with both classifiers
+(Figure~\ref{fig:f1}). Table~\ref{tab:conf} shows the two principal confusions.
+
+\begin{table}[H]
+\centering\small
+\caption{Principal bidirectional confusions, in test windows.}\label{tab:conf}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Gesture pair & SVM (RBF) & Random Forest \\
+\midrule
+Double fist and closed fist & 555 (318 + 237) & 459 (284 + 175) \\
+Right and up & 338 (116 + 222) & 500 (305 + 195) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent In addition, the SVM classified 202 rest windows as thumbs up. The Random Forest achieved
+83.50\% accuracy, 81.92\% balanced accuracy, a macro F1 score of 0.822 and a weighted F1 score of
+0.833. Its accuracy over windows whose true class is not rest was 80.2\%.
+
+\subsection{Performance by Session}
+
+\begin{table}[H]
+\centering\small
+\caption{SVM (RBF) test performance by session identifier.}\label{tab:session}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Session & Accuracy (\%) & Macro F1 & Test windows \\
+\midrule
+S06 & 81.05 & 0.796 & 2{,}581 \\
+S07 & 69.29 & 0.693 & 2{,}576 \\
+S08 & 92.13 & 0.915 & 2{,}579 \\
+S09 & 90.14 & 0.895 & 2{,}587 \\
+S10 & 89.10 & 0.886 & 2{,}578 \\
+S11 & 85.50 & 0.301 & 469 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Accuracy ranged from 69.29\% to 92.13\%. The low macro F1 score of S11 is not comparable
+with those of the other sessions: S11 contains only two true classes, and every additional predicted
+class contributes a zero term to the macro average
+(\src{Model_Training/evaluation.py}{evaluation.py}{58}{67}).
+
+\subsection{Discussion}
+
+The five highest-ranked models lie within 1.6 percentage points of one another in accuracy. The SVM
+(RBF) achieved the best unsmoothed accuracy, whereas the multilayer perceptron combined comparable
+accuracy with lower latency and a substantially smaller model. All mean latencies were below the
+24\,ms stride used in the dataset. These latencies were measured on the training computer and do not
+represent the total delay between muscle activation and arm motion.
+
+% ---------------------------------------------------------------------------
+\section{Real-Time Control}
+
+\subsection{Inference Pipeline}
+
+For each received batch, the application updates a running baseline
+$b \leftarrow 0.95\,b + 0.05\,\bar{x}$, where $\bar{x}$ is the batch mean, subtracts it and appends
+the samples to a 100-sample ring buffer
+(\src{src/emg_arm/ui/main_window.py}{ui/main_window.py}{478}{503}). The newest window is passed to
+the inference worker, and the exported model applies its filter, feature extraction, standardisation
+and classifier (\src{src/emg_arm/ml/inference.py}{ml/inference.py}{79}{113}).
+
+The application adopts the stride of the loaded model, limited to a maximum of 25 samples (50\,ms)
+(\src{src/emg_arm/ml/inference.py}{ml/inference.py}{62}{64}). For a model with a 12-sample stride
+and packets of five samples, the implementation submits a window after every 15 samples, which
+corresponds to approximately 30\,ms. This value is derived from the implementation and has not been
+measured on the hardware.
+
+\subsection{Gesture Filtering}
+
+A prediction is accepted only if its confidence reaches a threshold. A gesture becomes stable when
+it receives at least four of the last five votes and remains stable while it retains at least three
+(\src{src/emg_arm/arm/teleop.py}{arm/teleop.py}{58}{84}).
+
+\begin{table}[H]
+\centering\small
+\caption{Gesture filter parameters.}\label{tab:filter}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}P{3.6cm}L@{}}
+\toprule
+Parameter & Value & Purpose \\
+\midrule
+Minimum confidence & 0.65 & Rejects uncertain predictions \\
+Votes to activate & 4 of 5 & Requires agreement before motion \\
+Votes to maintain & 3 of 5 & Provides hysteresis \\
+Dropout tolerance & 0.3\,s & Preserves the speed ramp after brief errors \\
+Speed ramp & 50\% to 100\% in 0.6\,s & Produces a gradual start \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Gesture Mapping}
+
+Gesture actions are user-configurable. Table~\ref{tab:map} gives the built-in defaults
+(\src{src/emg_arm/control/mapping.py}{control/mapping.py}{92}{108}) and the user configuration
+of the development computer, which is stored outside the repository. One-time actions execute once per gesture after a hold period, subject to a
+1.5\,s cooldown (\src{src/emg_arm/control/commands.py}{control/commands.py}{80}{118}).
+
+\begin{table}[H]
+\centering\small
+\caption{Gesture-to-action mapping.}\label{tab:map}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}LL@{}}
+\toprule
+Gesture & Built-in default & User configuration \\
+\midrule
+Left, right & Rotate base while held & Same as default \\
+Up, down & Move selected joint while held & Same as default \\
+Closed fist & Toggle gripper; long hold switches joint & Close gripper \\
+Victory sign & Open gripper & Return home; long hold opens gripper \\
+Pinch & Close gripper & Open gripper \\
+Thumbs up & Switch between shoulder and elbow & Same as default \\
+Double closed fist & Return home (disabled) & Same as default \\
+Rest & Hold position & Same as default \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Motion Generation}
+
+The control cycle converts gestures or key presses into joint velocities
+(\src{src/emg_arm/arm/teleop.py}{arm/teleop.py}{154}{221}). The motion streamer transmits one
+command every 40\,ms using a jerk-limited (S-curve) velocity profile that decelerates before a joint
+limit (\src{src/emg_arm/arm/motion.py}{arm/motion.py}{119}{169}).
+
+\begin{table}[H]
+\centering\small
+\caption{Motion parameters in servo units.}\label{tab:motion}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Default and maximum speed & 100 and 300 units/s \\
+Look-ahead interval & 120\,ms \\
+Acceleration and deceleration & 500 and 1000 units/s$^2$ \\
+Control modes & Keyboard and gesture; gesture only; keyboard only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Safety Design}
+
+Independent software layers separate model predictions from the actuators
+(Table~\ref{tab:safety}). These measures reduce risk but do not constitute a certified safety system.
+
+\begin{table}[H]
+\centering\small
+\caption{Software safety mechanisms.}\label{tab:safety}
+\begin{tabularx}{\textwidth}{@{}P{2.9cm}LP{4.6cm}@{}}
+\toprule
+Mechanism & Behaviour & Source \\
+\midrule
+Vote filter & Confidence threshold and majority voting & \src{src/emg_arm/arm/teleop.py}{teleop.py}{58}{71} \\
+Stale-data guard & Holds position if data are older than 0.3\,s & \src{src/emg_arm/ui/main_window.py}{main_window.py}{948}{949} \\
+Duration lockout & Stops a motion sustained beyond 6\,s & \src{src/emg_arm/control/commands.py}{commands.py}{100}{107} \\
+Reversal guard & Delays an immediate reversal by 0.2\,s & \src{src/emg_arm/arm/teleop.py}{teleop.py}{224}{228} \\
+Joint limits & Clamps targets; rejects unconfigured servos & \src{src/emg_arm/arm/driver.py}{driver.py}{188}{202} \\
+Speed limit & Extends durations to respect 300 units/s & \src{src/emg_arm/arm/driver.py}{driver.py}{199}{200} \\
+Command timeout & Decelerates after 0.25\,s without commands & \src{src/emg_arm/arm/motion.py}{motion.py}{123}{124} \\
+Homing requirement & Prevents motion before homing & \src{src/emg_arm/arm/driver.py}{driver.py}{287}{291} \\
+Voltage monitor & Stops motion below 6.6\,V & \src{src/emg_arm/ui/main_window.py}{main_window.py}{759}{766} \\
+Emergency stop & Space key, Escape key or on-screen button & \src{src/emg_arm/ui/main_window.py}{main_window.py}{836}{860} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The software does not disable servo torque, so the arm retains its pose when stopped.
+
+\subsection{Operating Precautions}
+
+\begin{itemize}
+  \item The arm shall be powered by its 7.5\,V adapter or a charged battery.
+  \item A clearance of approximately 40\,cm shall be maintained, with the wearer outside the reach
+        of the arm.
+  \item Wireless transmission is preferred. When the armband is connected by USB, the laptop shall
+        operate on battery power with the charger disconnected.
+  \item The gripper shall be empty before the arm is armed or the application is closed.
+  \item The arm shall be supported before its power is switched off.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Software Implementation and Verification}
+
+\subsection{Desktop Application}
+
+The application provides pages for arm control, model selection, armband connection, timing logs,
+live signal monitoring, gesture mapping and settings. Keyboard control is available with or without
+the armband. It requires Python 3.11 or later and creates its environment on first execution:
+
+\begin{lstlisting}[language=bash]
+git clone https://github.com/shimulshoishob/EMG_Controlled_RoboticARM.git
+cd EMG_Controlled_RoboticARM
+python3 run.py
+\end{lstlisting}
+
+Model training uses a separate environment:
+
+\begin{lstlisting}[language=bash]
+python3.12 -m venv Model_Training/.venv
+source Model_Training/.venv/bin/activate
+pip install -r Model_Training/requirements.txt
+python Model_Training/app/main.py
+\end{lstlisting}
+
+Library versions of the application are pinned in
+\srcfile{requirements.txt}{requirements.txt} to maintain compatibility with saved models.
+
+\subsection{Staged Commissioning}
+
+Commissioning proceeds in four stages: (i)~simulated arm with keyboard control; (ii)~physical
+armband with simulated arm; (iii)~physical arm with keyboard control; and (iv)~the complete system.
+
+\subsection{Test Suite}
+
+The repository includes automated tests that use a software model of the firmware and a simulated
+arm, and therefore require no hardware.
+
+\begin{table}[H]
+\centering\small
+\caption{Principal test modules.}\label{tab:tests}
+\begin{tabularx}{\textwidth}{@{}P{6cm}L@{}}
+\toprule
+Module & Scope \\
+\midrule
+\srcfile{tests/test_armband.py}{tests/test_armband.py} & Protocol, authentication, links and recovery \\
+\srcfile{tests/test_safety.py}{tests/test_safety.py} & Limits, speed cap, motion and gesture filter \\
+\srcfile{tests/test_mapping.py}{tests/test_mapping.py} & Gesture resolution, mapping and commands \\
+\srcfile{tests/test_integration.py}{tests/test_integration.py} & Application window and failure handling \\
+\srcfile{Model_Training/tests/test_pipeline.py}{Model_Training/tests/test_pipeline.py} & Partitioning, windowing and features \\
+\srcfile{Model_Training/tests/test_session_emg.py}{Model_Training/tests/test_session_emg.py} & Session loading and EMG training \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Limitations and Future Work}
+
+\begin{table}[H]
+\centering\small
+\caption{Limitations and proposed work.}\label{tab:limits}
+\begin{tabularx}{\textwidth}{@{}LL@{}}
+\toprule
+Limitation & Proposed work \\
+\midrule
+Training and test data originate from the same sessions & Evaluate with unseen subjects and recording days \\
+Session S11 is incomplete & Complete the session or exclude it and retrain \\
+Gesture order was fixed & Randomise the order of trials \\
+Closed fist and double closed fist are frequently confused & Redesign the gesture or model temporal context \\
+Right and up are frequently confused & Analyse electrode placement and per-session confusions \\
+The double closed fist is a temporal pattern that may exceed one window & Evaluate sequence features or longer windows \\
+Aliasing is possible at the present sampling rate & Add an analogue low-pass filter or increase the sampling rate \\
+Live inference subtracts a running baseline that is absent from training & Compare live and offline predictions on identical recordings \\
+End-to-end delay has not been measured & Measure the time from muscle onset to servo motion \\
+Task performance on the arm has not been measured & Define manipulation tasks and measure success rates \\
+IMU data are not used & Evaluate combined EMG and IMU features \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+
+This project integrated a custom eight-channel EMG armband with an xArm~1S robotic arm through
+signal acquisition, authenticated communication, feature-based classification and layered motion
+safety. In an offline evaluation on later repetitions of the recorded sessions, the SVM (RBF)
+classifier achieved 84.39\% accuracy across ten gestures, closely followed by the multilayer
+perceptron. Establishing reliability across users and sessions, and measuring end-to-end performance
+on the physical arm, are the principal directions for further work.
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{hudgins} B.~Hudgins, P.~Parker, and R.~N. Scott, ``A new strategy for multifunction
+myoelectric control,'' \emph{IEEE Trans. Biomed. Eng.}, vol.~40, no.~1, pp.~82--94, 1993.
+doi: \href{https://doi.org/10.1109/10.204774}{10.1109/10.204774}.
+
+\bibitem{atzori} M.~Atzori et al., ``Electromyography data for non-invasive naturally-controlled
+robotic hand prostheses,'' \emph{Scientific Data}, vol.~1, 140053, 2014.
+doi: \href{https://doi.org/10.1038/sdata.2014.53}{10.1038/sdata.2014.53}.
+
+\bibitem{geng} W.~Geng et al., ``Gesture recognition by instantaneous surface EMG images,''
+\emph{Scientific Reports}, vol.~6, 36571, 2016.
+doi: \href{https://doi.org/10.1038/srep36571}{10.1038/srep36571}.
+
+\bibitem{cote} U.~C\^ot\'e-Allard et al., ``Deep learning for electromyographic hand gesture signal
+classification using transfer learning,'' \emph{IEEE Trans. Neural Syst. Rehabil. Eng.}, vol.~27,
+no.~4, pp.~760--771, 2019.
+doi: \href{https://doi.org/10.1109/TNSRE.2019.2896269}{10.1109/TNSRE.2019.2896269}.
+
+\bibitem{hassan} H.~F. Hassan, S.~J. Abou-Loukh, and I.~K. Ibraheem, ``Teleoperated robotic arm
+movement using electromyography signal with wearable Myo armband,'' \emph{J. King Saud Univ. Eng.
+Sci.}, vol.~32, no.~6, pp.~378--387, 2020.
+doi: \href{https://doi.org/10.1016/j.jksues.2019.05.001}{10.1016/j.jksues.2019.05.001}.
+
+\bibitem{breiman} L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1,
+pp.~5--32, 2001.
+doi: \href{https://doi.org/10.1023/A:1010933404324}{10.1023/A:1010933404324}.
+
+\end{thebibliography}
+
+\end{document}

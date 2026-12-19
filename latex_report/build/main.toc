@@ -1,0 +1,45 @@
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Problem Statement}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Objectives}{1}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Source References}{1}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Related Work}{1}{section.2}%
+\contentsline {section}{\numberline {3}System Architecture}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Software Layers}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Concurrency and Timing}{3}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Hardware Design}{3}{section.4}%
+\contentsline {subsection}{\numberline {4.1}EMG Armband}{3}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Robotic Arm}{4}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Firmware and Communication}{4}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Signal Acquisition}{4}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Packet Format}{5}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Network Communication and Security}{5}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Dataset}{5}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Recording Protocol}{6}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Data Selection}{6}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Windowing}{6}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Data Partitioning}{6}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Signal Processing and Feature Extraction}{7}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Preprocessing}{7}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Feature Set}{7}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Feature Standardisation}{8}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Classification Models}{8}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Training and Evaluation Procedure}{8}{subsection.8.1}%
+\contentsline {section}{\numberline {9}Experimental Results}{9}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Model Comparison}{9}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Per-Gesture Performance}{10}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Performance by Session}{11}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Discussion}{11}{subsection.9.4}%
+\contentsline {section}{\numberline {10}Real-Time Control}{11}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Inference Pipeline}{11}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Gesture Filtering}{12}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Gesture Mapping}{12}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Motion Generation}{12}{subsection.10.4}%
+\contentsline {section}{\numberline {11}Safety Design}{13}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Operating Precautions}{13}{subsection.11.1}%
+\contentsline {section}{\numberline {12}Software Implementation and Verification}{13}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Desktop Application}{13}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Staged Commissioning}{14}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Test Suite}{14}{subsection.12.3}%
+\contentsline {section}{\numberline {13}Limitations and Future Work}{14}{section.13}%
+\contentsline {section}{\numberline {14}Conclusion}{15}{section.14}%
+\contentsline {section}{References}{15}{section*.27}%
