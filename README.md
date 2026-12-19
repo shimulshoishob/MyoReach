@@ -2,6 +2,8 @@
 
 <img src="docs/assets/banner.svg" alt="MyoReach: muscle-controlled robotic arm" width="100%">
 
+<a href="https://www.ewubd.edu"><img src="docs/assets/ewu-logo.svg" alt="East West University" width="380"></a>
+
 <img src="src/emg_arm/ui/assets/logo.png" alt="MyoReach logo: a four-colour X formed by a robotic arm and an EMG signal" width="110">
 
 # 🦾 MyoReach
@@ -202,23 +204,23 @@ Use the nudges to confirm which way "+" goes; if Left/Right or Up/Down are rever
 
 <div align="center">
 
-| # | 🧑‍💻 Member | 📧 Email | 🐙 GitHub |
-|:-:|---|---|---|
-| 1 | **Shimul Kumar Shoishob** | [shimulkumarshoishob@gmail.com](mailto:shimulkumarshoishob@gmail.com) | [@shimulshoishob](https://github.com/shimulshoishob) |
-| 2 | **Shormin Fiza** | [shorminfiza@gmail.com](mailto:shorminfiza@gmail.com) | [@shorminfiza](https://github.com/shorminfiza) |
-| 3 | **Farzana Yeasmin Keya** | _to be added_ | _to be added_ |
-| 4 | **Ibna Jiam** | _to be added_ | _to be added_ |
-| 5 | **Md. Ifthekher Alam Sarker** | _to be added_ | _to be added_ |
+| # | 🧑‍💻 Member | 🆔 Student ID | 📧 Email | 🐙 GitHub |
+|:-:|---|:-:|---|---|
+| 1 | **Shimul Kumar Shoishob** | 2023-3-60-157 | [2023-3-60-157@std.ewubd.edu](mailto:2023-3-60-157@std.ewubd.edu)<br>[shimulkumarshoishob@gmail.com](mailto:shimulkumarshoishob@gmail.com) | [@shimulshoishob](https://github.com/shimulshoishob) |
+| 2 | **Shormin Fiza** | 2023-3-60-243 | [2023-3-60-243@std.ewubd.edu](mailto:2023-3-60-243@std.ewubd.edu)<br>[shorminfiza@gmail.com](mailto:shorminfiza@gmail.com) | [@shorminfiza](https://github.com/shorminfiza) |
+| 3 | **Farzana Yeasmin Keya** | 2023-3-60-245 | [2023-3-60-245@std.ewubd.edu](mailto:2023-3-60-245@std.ewubd.edu)<br>[farzanayeasminkeya@gmail.com](mailto:farzanayeasminkeya@gmail.com) | [@knowsnothingk](https://github.com/knowsnothingk) |
+| 4 | **Ibna Jiam** | 2023-3-60-166 | [2023-3-60-166@std.ewubd.edu](mailto:2023-3-60-166@std.ewubd.edu)<br>[ibna.jiam2016@gmail.com](mailto:ibna.jiam2016@gmail.com) | [@roxZach](https://github.com/roxZach) |
+| 5 | **Md. Iftekhar Alam Sarker** | — | [iftekharsarker009@gmail.com](mailto:iftekharsarker009@gmail.com) | [@Iftekhar5544](https://github.com/Iftekhar5544) |
 
 ### 🎓 Supervisor
 
 **Dr. Raihan Ul Islam**<br>
 Associate Professor, Department of Computer Science and Engineering<br>
-East West University<br>
-📧 _to be added_ · 🐙 _to be added_
+<a href="https://www.ewubd.edu">East West University</a><br>
+📧 [raihan.islam@ewubd.edu](mailto:raihan.islam@ewubd.edu) · 🐙 [@raihanewubd](https://github.com/raihanewubd) · 🏛️ [Faculty profile](https://fse.ewubd.edu/computer-science-engineering/faculty-view/raihan.islam)
 
 </div>
 
 ---
 
-<div align="center"><sub>🦾 MyoReach 2.0.0 · BioWave armband firmware <code>emg-imu-2.x</code> · protocol BWIM v2<br>Made with 💪 at East West University</sub></div>
+<div align="center"><sub>🦾 MyoReach 2.0.0 · BioWave armband firmware <code>emg-imu-2.x</code> · protocol BWIM v2<br>Made with 💪 at <a href="https://www.ewubd.edu">East West University</a></sub></div>

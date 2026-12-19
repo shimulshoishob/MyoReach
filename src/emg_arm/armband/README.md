@@ -50,6 +50,6 @@ The links never give up after a network problem (they back off and retry), excep
 
 [🏠 MyoReach home](../../../README.md) · [📚 Documentation](../../../docs/README.md) · [👥 Team](../../../README.md#-team)
 
-<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, <a href="https://www.ewubd.edu">East West University</a> · Supervised by Dr. Raihan Ul Islam</sub>
 
 </div>
