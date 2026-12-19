@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use MyoReach, please cite it as below."
+title: "MyoReach: EMG-based hand gesture control of a robotic arm"
+type: software
+authors:
+  - family-names: "Shoishob"
+    given-names: "Shimul Kumar"
+  - family-names: "Fiza"
+    given-names: "Shormin"
+  - family-names: "Keya"
+    given-names: "Farzana Yeasmin"
+  - family-names: "Jiam"
+    given-names: "Ibna"
+  - family-names: "Sarker"
+    given-names: "Md. Iftekhar Alam"
+version: 2.0.0
+license: MIT
+repository-code: "https://github.com/shimulshoishob/MyoReach"

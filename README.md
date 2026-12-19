@@ -215,6 +215,14 @@ Use the nudges to confirm which way "+" goes; if Left/Right or Up/Down are rever
 
 ---
 
+## 📜 License and policies
+
+MyoReach's own code and documentation are released under the [MIT License](LICENSE). Third-party libraries keep their own licences: the desktop app uses **PyQt5 (GPL v3 or commercial)**, so a distributed copy of the app must also meet the GPL. The East West University logo belongs to the university and is not covered by the MIT License.
+
+[🔐 Security](SECURITY.md) · [🤝 Contributing](CONTRIBUTING.md) · [🌱 Code of conduct](CODE_OF_CONDUCT.md) · [📝 Changelog](CHANGELOG.md) · [📎 Citation](CITATION.cff)
+
+---
+
 ## 👥 Team
 
 <div align="center">
