@@ -2,9 +2,11 @@
 
 <img src="docs/assets/banner.svg" alt="MyoReach: muscle-controlled robotic arm" width="100%">
 
-<a href="https://www.ewubd.edu"><img src="docs/assets/ewu-logo.svg" alt="East West University" width="380"></a>
-
-<img src="src/emg_arm/ui/assets/logo.png" alt="MyoReach logo: a four-colour X formed by a robotic arm and an EMG signal" width="110">
+<p>
+  <a href="https://www.ewubd.edu"><img src="docs/assets/ewu-logo.svg" alt="East West University" height="100" align="middle"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="src/emg_arm/ui/assets/logo.png" alt="MyoReach logo: a four-colour X formed by a robotic arm and an EMG signal" height="100" align="middle">
+</p>
 
 # 🦾 MyoReach
 
