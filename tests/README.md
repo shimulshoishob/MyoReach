@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../docs/assets/banners/tests.svg" alt="Tests banner" width="100%">
+
 # 🧪 `tests/`
 
 **Automated tests: no hardware, no screen needed**
@@ -28,3 +30,13 @@ The UI tests run Qt **offscreen** (`QT_QPA_PLATFORM=offscreen` is set for you). 
 | [`fake_armband.py`](fake_armband.py) | **helper, not a test**: a software copy of the armband firmware that can lose replies and data, reboot and go silent. Run alone: `python tests/fake_armband.py --key <key>` |
 
 Training-side tests live in [`Model_Training/tests`](../Model_Training/tests/README.md).
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](../docs/README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

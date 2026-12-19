@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="src/emg_arm/ui/assets/logo.png" alt="EMG Robotic Arm logo: a four-colour X formed by a robotic arm and an EMG signal" width="140">
+<img src="docs/assets/banner.svg" alt="MyoReach: muscle-controlled robotic arm" width="100%">
 
-# EMG Robotic Arm
+<img src="src/emg_arm/ui/assets/logo.png" alt="MyoReach logo: a four-colour X formed by a robotic arm and an EMG signal" width="110">
+
+# 🦾 MyoReach
 
 ### Control a Hiwonder **xArm 1S** with your muscles: gestures from the **BioWave ESP32-S3 EMG armband**
 
@@ -13,11 +15,12 @@
 ![Models](https://img.shields.io/badge/ML%20models-25-blueviolet)
 ![Version](https://img.shields.io/badge/version-2.0.0-informational)
 
-[Quick start](#-quick-start) ·
-[How it works](#-how-it-works) ·
-[Documentation](#-documentation) ·
-[Project map](#-project-map) ·
-[Safety](#-hardware-safety-checklist)
+[🚀 Quick start](#-quick-start) ·
+[🔄 How it works](#-how-it-works) ·
+[📚 Documentation](#-documentation) ·
+[📁 Project map](#-project-map) ·
+[🔒 Safety](#-hardware-safety-checklist) ·
+[👥 Team](#-team)
 
 </div>
 
@@ -54,6 +57,8 @@ Details of every stage: **[Architecture](docs/ARCHITECTURE.md)** · **[Network &
 ## 🚀 Quick start
 
 ```bash
+git clone https://github.com/shimulshoishob/MyoReach.git
+cd MyoReach
 python3 run.py        # macOS / Linux        |   py run.py     # Windows
 ```
 
@@ -66,7 +71,7 @@ The first run creates a private `.venv` and installs the pinned libraries from `
 3. **Arm control** → *Connect arm* (tick *Simulate* if no arm is plugged in): it goes to the rest pose by itself, or closes and opens the gripper once if it is already there.
 4. Press **ARM**, then move with gestures or the keyboard. **Space / Esc / the red button stops everything.**
 
-> Not sure about safety? Follow the [bring-up stages](#bring-up-one-stage-at-a-time-do-not-skip-stages) before the first real movement.
+> Not sure about safety? Follow the [bring-up stages](#-bring-up-one-stage-at-a-time-do-not-skip-stages) before the first real movement.
 
 ## 📚 Documentation
 
@@ -173,7 +178,7 @@ Includes a software copy of the firmware (`tests/fake_armband.py`, test-only: th
 
 The arm never loses torque in software (no `servoOff()`): on stop, disarm, disconnect or exit it holds its pose. Voltage is checked every 10 s; below 6.6 V motion stops.
 
-## Bring-up, one stage at a time (do not skip stages)
+## 🪜 Bring-up, one stage at a time (do not skip stages)
 
 **Stage 1 - no arm, no armband.** Open **Arm control**, tick **Simulate the arm**, *Connect arm* (the simulated arm runs its rest routine by itself), switch the control mode to *Keyboard only*, press **ARM** and drive the simulated arm with the keys or the on-screen buttons. Practise Space/Esc.
 
@@ -193,4 +198,27 @@ Use the nudges to confirm which way "+" goes; if Left/Right or Up/Down are rever
 
 ---
 
-<div align="center"><sub>EMG Robotic Arm 2.0.0 · BioWave armband firmware <code>emg-imu-2.x</code> · protocol BWIM v2</sub></div>
+## 👥 Team
+
+<div align="center">
+
+| # | 🧑‍💻 Member | 📧 Email | 🐙 GitHub |
+|:-:|---|---|---|
+| 1 | **Shimul Kumar Shoishob** | [shimulkumarshoishob@gmail.com](mailto:shimulkumarshoishob@gmail.com) | [@shimulshoishob](https://github.com/shimulshoishob) |
+| 2 | **Shormin Fiza** | [shorminfiza@gmail.com](mailto:shorminfiza@gmail.com) | [@shorminfiza](https://github.com/shorminfiza) |
+| 3 | **Farzana Yeasmin Keya** | _to be added_ | _to be added_ |
+| 4 | **Ibna Jiam** | _to be added_ | _to be added_ |
+| 5 | **Md. Ifthekher Alam Sarker** | _to be added_ | _to be added_ |
+
+### 🎓 Supervisor
+
+**Dr. Raihan Ul Islam**<br>
+Associate Professor, Department of Computer Science and Engineering<br>
+East West University<br>
+📧 _to be added_ · 🐙 _to be added_
+
+</div>
+
+---
+
+<div align="center"><sub>🦾 MyoReach 2.0.0 · BioWave armband firmware <code>emg-imu-2.x</code> · protocol BWIM v2<br>Made with 💪 at East West University</sub></div>

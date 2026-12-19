@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banners/docs-network.svg" alt="Network &amp; Connectivity banner" width="100%">
+
 # 📡 Network & Connectivity
 
 **How the laptop finds, authenticates and streams from the armband, and how it talks to the arm**
@@ -18,7 +20,7 @@ flowchart LR
         BAND["📟 Armband<br/>ESP32-S3 + BNO080"]
     end
     ROUTER(("📶 2.4 GHz Wi-Fi<br/>router"))
-    LAPTOP["💻 Laptop<br/>EMG Robotic Arm app"]
+    LAPTOP["💻 Laptop<br/>MyoReach app"]
     ARM["🦾 xArm 1S"]
     BAND -- "UDP :5000 data (to laptop)<br/>UDP :5001 control" --- ROUTER
     ROUTER --- LAPTOP
@@ -218,3 +220,13 @@ The **Connection setup** button on the Armband page runs these checks for you, o
 | USB: opening the port reset the ESP32; fixed 3.5 s sleep; long passwords overflowed the firmware's 255-byte line | DTR/RTS held low, probe retries until the board answers, minimal encoding + length checks |
 | USB streaming (CSV text) | COBS + CRC-16 binary framing, resynchronises after corruption |
 | Placeholder access key accepted | key validated (≥16 chars, not the placeholder), stored per user outside the repo |
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

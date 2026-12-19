@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/model_training-tests.svg" alt="Training Tests banner" width="100%">
+
 # 🧪 `Model_Training/tests/`
 
 **Training-side tests**
@@ -19,3 +21,13 @@ python -m unittest discover Model_Training/tests
 | [`test_app_engine.py`](test_app_engine.py) | headless tests of the Studio's engine (no Qt needed) |
 
 Application tests are in [`/tests`](../../tests/README.md).
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

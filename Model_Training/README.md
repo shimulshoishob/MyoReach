@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../docs/assets/banners/model_training.svg" alt="Model Training banner" width="100%">
+
 # 🧠 Model_Training
 
 **Train, compare and benchmark 25 EMG gesture models: one command, or a desktop Training Studio**
@@ -42,7 +44,7 @@ Each architecture exists once. `cnn_rf` = a 1D CNN trained end-to-end, then froz
 ## Run it
 
 ```powershell
-cd D:\RoboArm\EMG_Controlled_RoboticARM
+cd D:\RoboArm\MyoReach
 python -m venv Model_Training\.venv
 Model_Training\.venv\Scripts\python -m pip install -r Model_Training\requirements.txt
 # CPU torch (smaller): ... pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -143,7 +145,7 @@ their factories and defaults), `evaluation.evaluate`, `config.TrainConfig` and `
 ## Install and start
 
 ```bash
-cd EMG_Controlled_RoboticARM
+cd MyoReach
 python3.12 -m venv Model_Training/.venv && source Model_Training/.venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r Model_Training/requirements.txt
 python Model_Training/app/main.py                       # optionally: ... main.py path/to/data.csv
@@ -301,3 +303,13 @@ The bundle (`format: emg_gesture_classifier`) also carries the settings, split, 
 * Cross-person generalisation is weak on this data (see table); per-user calibration is the practical fix and is not automated in the GUI yet.
 * Pooled training treats left- and right-hand sessions as one distribution; training one model per hand/user may do better.
 * The 3 `raw_*.bin`-only folders and the legacy recordings are not read.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](../docs/README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

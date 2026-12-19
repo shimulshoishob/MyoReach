@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/model_training-datasets.svg" alt="Datasets banner" width="100%">
+
 # 📊 `datasets/`
 
 **Sample tabular datasets for the Training Studio**
@@ -14,3 +16,13 @@
 | `sample_diabetes_regression.csv` | regression | try regression models |
 
 The Studio's file picker starts in this folder. **Put your own tabular CSVs here** if you like. EMG recordings do not go here: use [`/recordings`](../../recordings/README.md) or a BioWave session folder.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

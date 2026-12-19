@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../../docs/assets/banners/src-emg_arm-arm.svg" alt="Arm Driver banner" width="100%">
+
 # 🦾 `arm/`
 
 **Safe, smooth control of the Hiwonder xArm 1S**
@@ -60,3 +62,13 @@ The servos take "go to P within T ms" and each new command restarts the move, so
 ## Configuration
 
 All limits, the home pose, speeds, smoothing and filter constants live in [`config/arm_config.json`](../../../config/arm_config.json) and are validated at start-up (for example a home pose outside the limits is refused).
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../../README.md) · [📚 Documentation](../../../docs/README.md) · [👥 Team](../../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

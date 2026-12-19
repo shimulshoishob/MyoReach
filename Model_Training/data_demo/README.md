@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/model_training-data_demo.svg" alt="Demo Data banner" width="100%">
+
 # 🎭 `data_demo/`
 
 **Synthetic EMG recordings for smoke tests**
@@ -17,3 +19,13 @@ emg_<date>_<time>_S<subject>_sess<n>_<gesture>_trial<n>.csv      e.g. emg_202611
 Subjects `S01…`, two sessions each, the ten gestures. They are produced by [`synthetic.py`](../synthetic.py) so the whole pipeline (discovery → splits → models → report) can be exercised without a labelled dataset.
 
 > ⚠️ **Scores on this data say nothing about real gesture recognition.** Never train a model for the arm on it.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

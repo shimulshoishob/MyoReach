@@ -1,8 +1,10 @@
 <div align="center">
 
+<img src="assets/banners/docs.svg" alt="Documentation banner" width="100%">
+
 # 📖 Documentation
 
-**Everything about how the EMG Robotic Arm is built, connected and trained**
+**Everything about how MyoReach is built, connected and trained**
 
 [↑ Project README](../README.md)
 
@@ -31,3 +33,13 @@
 | hardware | [firmware](../firmware/README.md) · [config](../config/README.md) · [tools](../tools/README.md) |
 | quality | [tests](../tests/README.md) |
 | data | [recordings](../recordings/README.md) · [logs](../logs/README.md) |
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

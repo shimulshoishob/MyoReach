@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banners/docs-machine_learning.svg" alt="Machine Learning banner" width="100%">
+
 # 🧠 Machine Learning: Data, Preprocessing, Models
 
 **How raw EMG becomes a gesture label: recording format, windowing, filtering, features, all 25 models, evaluation and deployment**
@@ -262,3 +264,13 @@ Data: subject `S05`, one session (`day01`, right hand), 10 classes, 8 channels @
 | Training and deployment preprocessing differ | silent accuracy loss | one preprocessor object shipped inside the bundle |
 | Electrodes in a different place | accuracy drops | record and train with the armband in the wearing position |
 | Too few examples of a gesture | unreliable class | the app shows training windows per class and warns below 50 |
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

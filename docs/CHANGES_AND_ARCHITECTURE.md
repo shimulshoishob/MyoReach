@@ -1,4 +1,10 @@
-# EMG Robotic Arm - analysis, changes and validation
+<div align="center">
+
+<img src="assets/banners/docs-changes_and_architecture.svg" alt="Engineering History banner" width="100%">
+
+</div>
+
+# MyoReach - analysis, changes and validation
 
 Scope of this revision: gesture-to-arm mapping, keyboard control, base-servo jitter, UI organisation, diagnostics and
 safety around connection loss. The armband protocol/link layer was **not** modified (see 1.4).
@@ -154,3 +160,13 @@ keyboard (arrows, WASD, release, repeat, combos, focus, remap, STOP); jitter met
 * Arm USB loss disarms and reports; automatic arm reconnection is not implemented (re-connect on the Robotic arm page) because silently re-enabling a physical arm is a safety risk.
 * Keys are matched by Qt key code (layout-dependent). On non-QWERTY layouts use the Keyboard page to re-assign.
 * The macOS native key path and all real-arm behaviour listed in section 7 are unverified.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../../../docs/assets/banners/src-emg_arm-ui-pages.svg" alt="UI Pages banner" width="100%">
+
 # 📄 `ui/pages/`
 
 **One module per screen**
@@ -21,3 +23,13 @@
 | **Settings & data** | [`data_page.py`](data_page.py) | theme, configuration export/import, raw-signal recording, servo calibration, advanced motion smoothing |
 
 Pages hold widgets and emit signals; the logic that reacts to them lives in [`main_window.py`](../main_window.py).
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../../../README.md) · [📚 Documentation](../../../../docs/README.md) · [👥 Team](../../../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

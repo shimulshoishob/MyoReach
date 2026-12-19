@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/src-emg_arm.svg" alt="emg_arm Package banner" width="100%">
+
 # 🧩 `emg_arm` package
 
 **Armband link → gesture recognition → decision logic → safe arm motion → desktop UI**
@@ -43,3 +45,13 @@ flowchart LR
 ```
 
 `armband/`, `arm/` and `control/` never import Qt, so the full decision chain is unit-tested without a screen or hardware.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

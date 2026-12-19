@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../docs/assets/banners/recordings.svg" alt="Recordings banner" width="100%">
+
 # 🎙️ `recordings/`
 
 **Raw EMG/IMU recordings made in the app**
@@ -22,3 +24,13 @@ host_time_s, packet_seq, frame_id, emg1 … emg8, roll, pitch, yaw
 For multi-gesture studies, record with the BioWave recording app instead; it produces *session folders* (`signals_*.csv` with `Phase`/`Label`/`Valid`, plus events, metadata and quality files), which the training pipeline prefers.
 
 Train from here: `python Model_Training/model_train.py --data-path recordings` (see the [Model_Training README](../Model_Training/README.md)).
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](../docs/README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

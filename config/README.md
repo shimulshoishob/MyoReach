@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../docs/assets/banners/config.svg" alt="Configuration banner" width="100%">
+
 # ⚙️ `config/`
 
 **Safety limits and tuning for the arm and the gesture filter**
@@ -44,3 +46,13 @@ Which servo each keyboard/gesture direction moves, and its sign: `left`/`right` 
 | `ramp_start`, `ramp_time_s` | speed at the start of a hold (50 %) and time to full speed (0.6 s) |
 
 > Tighten a limit, never loosen it, unless you have verified the arm cannot hit the table or itself. Restart the app after editing.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](../docs/README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

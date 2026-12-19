@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../docs/assets/banners/tools.svg" alt="Tools banner" width="100%">
+
 # 🛠️ `tools/`
 
 **Stand-alone helpers (not part of the app)**
@@ -24,3 +26,13 @@ python3 tools/jitter_report.py          # software-side jitter evidence
 ```
 
 > Close the desktop app before using `check_arm.py`: only one program may control the arm.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](../docs/README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

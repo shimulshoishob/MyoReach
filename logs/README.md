@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../docs/assets/banners/logs.svg" alt="Logs banner" width="100%">
+
 # 📝 `logs/`
 
 **Control-session logs and the background log**
@@ -26,3 +28,13 @@
 | `targets` | JSON of the servo targets at that moment |
 
 The contents of this folder are **not committed** (see `.gitignore`); this README is.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](../docs/README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

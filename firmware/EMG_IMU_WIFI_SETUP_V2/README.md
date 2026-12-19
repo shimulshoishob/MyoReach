@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/firmware-emg_imu_wifi_setup_v2.svg" alt="EMG + IMU Streamer banner" width="100%">
+
 # 📟 `EMG_IMU_WIFI_SETUP_V2`
 
 **8-channel EMG + BNO080 IMU streamer for the ESP32-S3** · firmware `emg-imu-2.0.0` · protocol `BWIM` v2
@@ -56,3 +58,13 @@ It uses both cores: one for ADC sampling, one for IMU polling, USB, Wi-Fi contro
 |---|---|
 | `EMG_IMU_WIFI_SETUP_V2.ino` | the firmware |
 | `secrets.example.h` | template for `secrets.h` (gitignored) |
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

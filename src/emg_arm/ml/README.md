@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../../docs/assets/banners/src-emg_arm-ml.svg" alt="ML Runtime banner" width="100%">
+
 # 🧠 `ml/`
 
 **Running a trained gesture model inside the app**
@@ -42,3 +44,13 @@ sequenceDiagram
 ## What the model needs from the app
 
 A window of `(window_samples, n_channels)` raw ADC counts. The app subtracts a slow baseline first (`0.95·old + 0.05·mean`); the model removes DC again inside the window.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../../README.md) · [📚 Documentation](../../../docs/README.md) · [👥 Team](../../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

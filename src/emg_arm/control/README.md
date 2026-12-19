@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../../docs/assets/banners/src-emg_arm-control.svg" alt="Gesture Control banner" width="100%">
+
 # 🗺️ `control/`
 
 **What each gesture means: ten gestures, one mapping, one command generator**
@@ -58,3 +60,13 @@ An optional **long-hold action** can fire when the gesture is held longer.
 ## Validation (the editor refuses these)
 
 unknown servo · speed above the cap · target outside a servo's safe range · two gestures driving the same joint the same way · more than one `switch_joint` · a gripper moved as a joint · a long-hold shorter than the hold time. Mappings cannot be saved while the arm is ARMED.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../../README.md) · [📚 Documentation](../../../docs/README.md) · [👥 Team](../../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../../docs/assets/banners/src-emg_arm-armband.svg" alt="Armband Link banner" width="100%">
+
 # 📡 `armband/`
 
 **Everything between the ESP32 armband and a stream of EMG samples**
@@ -41,3 +43,13 @@ link.stop()
 ```
 
 The links never give up after a network problem (they back off and retry), except for errors retrying cannot fix, such as a wrong access key.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../../README.md) · [📚 Documentation](../../../docs/README.md) · [👥 Team](../../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

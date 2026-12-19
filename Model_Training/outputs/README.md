@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/model_training-outputs.svg" alt="Outputs banner" width="100%">
+
 # 📦 `outputs/`
 
 **Everything the Training Studio produces** (not committed; this README is)
@@ -28,3 +30,13 @@ outputs/
 Use a model in the desktop app: **Gesture model → Upload .joblib files…**. Pick a model that is accurate **and** comfortable for real time (see `realtime_status` in its JSON).
 
 > Which run is trustworthy? Check the JSON: `dataset.split.mode` should be `trial`, `session` or `subject`, and the features must be the 8 EMG channels only (`n_features` 204). Runs whose JSON lists `Label_Code`, `Trial_ID`, timestamps or `Phase` as features are leaky and must not be used.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

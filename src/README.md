@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../docs/assets/banners/src.svg" alt="Source Code banner" width="100%">
+
 # 📦 `src/`
 
 **Source code of the desktop application**
@@ -16,3 +18,13 @@ src/
 ```
 
 Start the app from the project root with `python3 run.py`; `run.py` adds `src/` to the path.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](../docs/README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

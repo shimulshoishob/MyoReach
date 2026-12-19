@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../../docs/assets/banners/src-emg_arm-ui.svg" alt="User Interface banner" width="100%">
+
 # 🖥️ `ui/`
 
 **The desktop window: pages, keyboard, theme, dialogs**
@@ -40,3 +42,13 @@ PyQt5, Fusion style on every platform, light / dark / pink themes, always-visibl
 | `ui_timer` | 250 ms | status chips, monitor banner |
 | `battery_timer` | 10 s | arm voltage |
 | `record_timer` | 500 ms | recording counter |
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../../README.md) · [📚 Documentation](../../../docs/README.md) · [👥 Team](../../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

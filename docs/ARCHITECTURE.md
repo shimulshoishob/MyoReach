@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banners/docs-architecture.svg" alt="System Architecture banner" width="100%">
+
 # 🏗️ System Architecture
 
 **From muscle to motion: every layer, thread and hand-off in the EMG-controlled xArm 1S**
@@ -21,7 +23,7 @@ flowchart LR
         ADC["8-ch ADC<br/>500 Hz"] --> PK["Packetiser<br/>5 frames / packet"]
         IMU["BNO080 IMU<br/>roll / pitch / yaw"] --> PK
     end
-    subgraph PC["💻 Laptop: EMG Robotic Arm app"]
+    subgraph PC["💻 Laptop: MyoReach app"]
         LINK["Link thread<br/>(WifiLink / UsbLink)"] --> BR["ArmbandBridge<br/>(Qt signals)"]
         BR --> BUF["Ring buffer<br/>100 samples = 200 ms"]
         BUF --> INF["InferenceWorker<br/>filter, features, model"]
@@ -203,3 +205,13 @@ Each folder has its own README with the details.
 - **The model owns its own preprocessing.** A trained bundle carries the filter, features and normalisation, so training and running use identical code (no train/deploy skew).
 - **Mapping is data, not code.** What each of the ten gestures does is edited in the UI and stored as JSON; the gesture filter itself never changes.
 - **Optional libraries are optional.** A model that needs XGBoost/LightGBM/CatBoost fails with a message naming the library instead of crashing the app.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../README.md) · [📚 Documentation](README.md) · [👥 Team](../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

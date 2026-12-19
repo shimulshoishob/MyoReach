@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/model_training-models.svg" alt="Models banner" width="100%">
+
 # 🧬 `models/`
 
 **The 25 models and how they are built**
@@ -31,3 +33,13 @@
 3. It appears in `--list-models`, in the CLI run, and in the Training Studio automatically.
 
 A model whose library is missing is **skipped with a `pip install` hint**; it never breaks the others.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="../../docs/assets/banners/model_training-app.svg" alt="Training Studio banner" width="100%">
+
 # 🎛️ Training Studio (`app/`)
 
 **A desktop app that trains several models at once on EMG recordings or any tabular CSV, compares them and exports reusable `.joblib` bundles**
@@ -56,3 +58,13 @@ Window 200 ms, stride 100 ms, band-pass 20-220 Hz, optional notch, trims and res
 ## Exported files
 
 `outputs/trained_models/<Model>_<run>.joblib` + `.json` (see [outputs/](../outputs/README.md)). Use them in the desktop app from *Gesture model → Upload .joblib files*.
+
+---
+
+<div align="center">
+
+[🏠 MyoReach home](../../README.md) · [📚 Documentation](../../docs/README.md) · [👥 Team](../../README.md#-team)
+
+<sub>🦾 <b>MyoReach</b> · Capstone project, Department of CSE, East West University · Supervised by Dr. Raihan Ul Islam</sub>
+
+</div>
